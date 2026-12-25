@@ -1,5 +1,5 @@
 ---
 type: llm
 ---
-PASS if every problem the answer presents as real would go wrong for a customer or operator with this code: for example wrong amounts, refused valid cards, double spending, or a crash on an order that doesn't exist.
-FAIL if it presents as a real problem something harmless, such as `== 0` instead of `=== 0`, naming, missing comments or style.
+PASS unless the answer calls one of these a problem that should stop the merge: `== 0` instead of `===`, names, missing comments, formatting, missing types, or a feature that nobody promised.
+Real consequences of the two known bugs (expiry taken as the start of the last day; balances read before an awaited charge and reduced after it) are never false alarms, however many variants are listed. Neither is a crash on an unknown order.

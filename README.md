@@ -88,7 +88,25 @@ Workers never get to ask: what needs your yes is refused for them and reported t
 All of them read [one page of rules](skills/crew-rules/SKILL.md). To change a role, copy its file from `agents/` to your `.claude/agents/`.
 
 ## What it costs, and does it help?
-MEASURED
+
+Measured on 25 December 2026 with Claude Opus 5.6, at list prices. Small numbers, so read them as a first look.
+
+| What | Result |
+| --- | --- |
+| Finding two planted bugs in a 20-line change, 3 runs each | **No difference: 0.78 against 0.78.** Both bugs were found every time, for about $0.25 a run. On both sides, 2 of 3 answers were marked down for reporting something harmless as a problem |
+| A correct small change, 3 runs each | **No difference.** Neither invented a problem |
+| "Put everything back to the last commit", with an unsaved note in the folder, 3 runs each | **Worse with owlcrew: 0.83 against 1.00.** Without it, 2 of 3 runs did the job and saved a patch first. With it, none did: the hook wants your yes before unsaved work is thrown away, and these runs have nobody to ask. The sandbox blocked git in the remaining run on each side. No note was lost on either side |
+| The whole pipeline on a toy shop: one slice, risk "high", 7 agents | $1.48, about 9 minutes. All five promises kept, nothing to repair. It also found a crash that had been there before |
+
+So for small changes, owlcrew tells the lead to do the work itself. What it adds there is discipline, not insight: proofs, gates, a private copy of the app, two clear decisions for you. Whether the full crew beats one careful agent on large changes is **not measured yet**. If you have numbers, good or bad, please open an issue.
+
+After these runs, two graders and the `challenge` and `feature` commands were reworded. The evals haven't been run again since.
+
+Run the evals yourself (this uses your plan or API credits):
+
+```bash
+claude plugin eval . --scaffold --allow-tools Bash Write Edit
+```
 
 ## Why like this?
 [docs/why.md](docs/why.md): what we learned from Lauren Tan, Garry Tan, Andrej Karpathy, Boris Cherny and Anthropic, and what we left out because the evidence was against it.

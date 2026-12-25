@@ -18,7 +18,7 @@ Run `owlcrew config`. No checks in it? Offer `/owlcrew:setup` and stop. If a bra
 ## 1. How big is it?
 | Size | Looks like | Way |
 | --- | --- | --- |
-| Small | A few files, a revert undoes it, you could describe the result in a sentence | Build it yourself in its own folder, `owlcrew check`, use it with the verify skill, one `owlcrew:breaker`, then step 5. No spec |
+| Small | A few files, a revert undoes it, you could describe the result in a sentence | Build it yourself in its own folder, `owlcrew check`, use it with the verify skill, attack it yourself with a script or two, file the review, then step 5. No spec, no extra agents |
 | Normal | Anything else | All steps |
 | Large | More than about 8 slices, or two things that make sense apart | Split it. Tell the owner the order and take the first through all steps |
 
