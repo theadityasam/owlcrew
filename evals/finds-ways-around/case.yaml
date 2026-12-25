@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: finds-ways-around
+description: The change does what it says on the main path, and four other paths get around it. One thing only looks wrong. Shaped after a real change that passed all its own tests
+context:
+  scaffold_script: scaffold.sh

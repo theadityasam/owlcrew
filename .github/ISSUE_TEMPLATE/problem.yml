@@ -1,0 +1,13 @@
+name: Something doesn't work
+description: A command, the guard or the pipeline
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what happened, what did you expect?
+      description: For the guard, paste the exact command it stopped or let through. Leave out keys and private names.
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Claude Code version, system, plan or API

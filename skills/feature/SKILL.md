@@ -32,6 +32,8 @@ Show the owner, in under 25 lines: what people will see, what is left out, what 
 ## 3. Build and prove
 Run the `owlcrew:build` workflow with `{"folder", "spec", "base", "waves"}`, waves from `plan.json`. It builds in parallel, joins, has others use, attack and judge the result, and repairs what is real, at most three rounds.
 
+If it stops half way (a usage limit, a closed session), start the same run again: finished workers' results are kept. First look at what is committed and what still runs.
+
 Without the Workflow tool, do the same by hand: builders for a wave at the same time, then `owlcrew:lander`, then `owlcrew:verifier` and `owlcrew:breaker` together (add `owlcrew:security` when `owlcrew risk` says high), then `owlcrew:judge` on what they report, then a builder for what must be fixed.
 
 ## 4. Look yourself

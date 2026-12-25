@@ -1,0 +1,31 @@
+name: Missed or made up
+description: The crew didn't find a real bug, or reported one that isn't
+labels: [accuracy]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options: [It missed a real bug, It reported something that isn't a bug, It judged a report wrongly]
+    validations: { required: true }
+  - type: textarea
+    id: truth
+    attributes:
+      label: What is true?
+      description: How do you know? A few lines of code that show it are best. Leave out private code, names and keys.
+    validations: { required: true }
+  - type: textarea
+    id: said
+    attributes:
+      label: What did the crew say?
+  - type: input
+    id: size
+    attributes:
+      label: How big was the change, and which model?
+      placeholder: about 400 lines in 12 files, Opus 5.6
+  - type: checkboxes
+    id: eval
+    attributes:
+      label: Next
+      options:
+        - label: I can turn this into an eval (see evals/README.md)

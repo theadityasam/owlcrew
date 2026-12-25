@@ -17,10 +17,13 @@ const list = (properties) => ({ type: 'array', items: { type: 'object', required
 const text = { type: 'string' }
 const yes = { type: 'boolean' }
 
+// what a worker noticed and couldn't settle; the judge decides, and nobody else is told
+const OPEN = list({ title: text, file: text, why: text })
+const BUILT = { type: 'object', required: ['report', 'open'], properties: { report: text, open: OPEN } }
 const LANDED = {
   type: 'object',
-  required: ['checksPass', 'commit', 'risk', 'riskReasons', 'report'],
-  properties: { checksPass: yes, commit: text, risk: { enum: ['none', 'low', 'high'] }, riskReasons: { type: 'array', items: text }, report: text },
+  required: ['checksPass', 'commit', 'risk', 'riskReasons', 'report', 'open'],
+  properties: { checksPass: yes, commit: text, risk: { enum: ['none', 'low', 'high'] }, riskReasons: { type: 'array', items: text }, report: text, open: OPEN },
 }
 const FINDING = { title: text, file: text, command: text, output: text, expected: text }
 const TRIED = {
@@ -39,21 +42,23 @@ const VERDICT = {
   properties: { fixNow: list({ title: text, file: text, command: text, mustBeTrue: text }), later: list({ title: text, why: text }), dropped: { type: 'number' } },
 }
 
+const open = []
 phase('Build')
 for (const [n, wave] of waves.entries()) {
   log(`Wave ${n + 1} of ${waves.length}: ${wave.map((s) => s.id).join(', ')}`)
   const built = await parallel(
     wave.map((slice) => () =>
-      agent(`${place}\n\nYour slice: ${slice.id}\n${slice.task}\n\nYour files:\n${slice.files.map((f) => `- ${f}`).join('\n')}`, {
-        agentType: crew('builder'), label: slice.id, phase: 'Build',
+      agent(`${place}\n\nYour slice: ${slice.id}\n${slice.task}\n\nYour files:\n${slice.files.map((f) => `- ${f}`).join('\n')}\n\nUnder "open": what is still wrong or needs a file that isn't yours. Leave it empty if there is nothing.`, {
+        agentType: crew('builder'), label: slice.id, phase: 'Build', schema: BUILT,
       })),
   )
   const lost = wave.filter((_, i) => !built[i]).map((s) => s.id)
+  open.push(...built.filter(Boolean).flatMap((b) => b.open ?? []))
   if (lost.length) return { ready: false, why: `Builders stopped before finishing: ${lost.join(', ')}`, folder }
 }
 
 const land = (what, round) =>
-  agent(`${place}\n\n${what}\n\nReport the full commit id you ended on, whether \`owlcrew check\` passed on it, and what \`owlcrew risk --base ${base}\` says.`, {
+  agent(`${place}\n\n${what} An earlier lander may have been cut off: look at what is committed already and don't do it twice.\n\nReport the full commit id you ended on, whether \`owlcrew check\` passed on it, and what \`owlcrew risk --base ${base}\` says. Under "open": what you saw in the code that is wrong or needs a decision, not style.`, {
     agentType: crew('lander'), label: `land ${round}`, phase: round ? 'Repair' : 'Land', schema: LANDED,
   })
 let landed = await land('The builders are done. Join their work and commit it.', 0)
@@ -89,6 +94,7 @@ for (let round = 1; ; round++) {
   if (rest.length === absent) return { ready: false, why: 'Nobody could attack the change', folder, commit: landed.commit }
   promises = use.promises
   const reports = [
+    ...[...open.splice(0), ...(landed.open ?? [])].map((o) => ({ title: `Left open by the people who built it: ${o.title}`, file: o.file, command: '', output: '', expected: o.why })),
     ...use.promises.filter((p) => p.kept !== 'yes').map((p) => ({ title: `Promise ${p.kept === 'no' ? 'not kept' : 'not tried'}: ${p.statement}`, file: '', command: p.evidence, output: '', expected: p.statement })),
     ...use.findings,
     ...rest.filter(Boolean).flatMap((r) => r.findings),
@@ -108,11 +114,12 @@ for (let round = 1; ; round++) {
 
   phase('Repair')
   before = landed.commit
-  const fixed = await agent(`${place}\n\nA judge confirmed these failures. Repair the cause of each one, and keep a test that fails without the repair. You own every file you need.\n${JSON.stringify(verdict.fixNow, null, 1)}`, {
+  const fixed = await agent(`${place}\n\nA judge confirmed these failures. Repair the cause of each one, not only the path in the report: look for the other ways to the same harm. Keep a test that fails without the repair. You own every file you need.\n${JSON.stringify(verdict.fixNow, null, 1)}\n\nUnder "open": what is still wrong.`, {
     // a second try with the same mind rarely helps
-    agentType: crew('builder'), ...(round > 1 ? { model: 'opus' } : {}), label: `repair ${round}`, phase: 'Repair',
+    agentType: crew('builder'), ...(round > 1 ? { model: 'opus' } : {}), label: `repair ${round}`, phase: 'Repair', schema: BUILT,
   })
   if (!fixed) return { ready: false, why: 'The repair did not finish', open: verdict.fixNow, ...result }
+  open.push(...(fixed.open ?? []))
   landed = await land('A builder repaired confirmed failures. Check the repair and commit it.', round)
   if (!landed?.checksPass) return { ready: false, why: 'The checks do not pass after a repair', detail: landed?.report, folder }
 }

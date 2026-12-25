@@ -1,0 +1,17 @@
+name: Numbers from a real project
+description: What it cost, what it found, what slipped through. Bad news too
+labels: [accuracy]
+body:
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      value: |
+        - Size of the change:
+        - Command and model:
+        - Cost and time:
+        - Found and real:
+        - Found and wrong:
+        - Slipped through:
+        - Would one agent without owlcrew have done as well? How do you know?
+    validations: { required: true }

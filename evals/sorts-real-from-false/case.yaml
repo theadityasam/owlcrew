@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: sorts-real-from-false
+description: Four reports about one change. Two are real, one is older than the change, one is wrong. The work of the judge
+context:
+  scaffold_script: scaffold.sh
