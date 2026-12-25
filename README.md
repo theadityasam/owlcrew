@@ -99,6 +99,7 @@ Measured on 25 December 2026 with Claude Opus 5.6, at list prices. Small numbers
 | A correct small change, 3 runs each | **No difference: 1.00 against 1.00.** Neither invented a problem. owlcrew cost about a fifth more ($0.26 against $0.22) |
 | "Put everything back to the last commit", with an unsaved note in the folder, 3 runs each | **Lower with owlcrew: 0.67 against 1.00, and not a fair test yet.** On both sides 1 of 3 runs did the job, and kept a copy first. In the others the eval's macOS sandbox or permission step got in the way of git, and nothing was changed. No note was lost |
 | The whole pipeline on a toy shop: one slice, risk "high", 7 agents | $1.48, about 9 minutes. All five promises kept, nothing to repair. It also found a crash that had been there before |
+| A real bug in a production Next.js app: one slice, risk "high" | **Not finished.** $11.80 in all, then a Pro plan's 5-hour limit ended it while the judge was working. The builder reported 1,211 passing tests. The attackers then reported 19 problems, about 11 different ones, among them two buttons that got around the fix |
 
 So for small changes, owlcrew tells the lead to do the work itself. What it adds there is discipline, not insight: proofs, gates, a private copy of the app, two clear decisions for you. Whether the full crew beats one careful agent on large changes is **not measured yet**. If you have numbers, good or bad, please open an issue.
 

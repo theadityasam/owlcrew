@@ -6,7 +6,7 @@ import { after, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { checkShell, decide } from "../hooks/guard.mjs";
 import { save } from "../lib/save.mjs";
-import { project, put } from "./helpers.mjs";
+import { git, project, put } from "./helpers.mjs";
 
 const { main, feature, end } = project(
   {
@@ -187,4 +187,14 @@ describe("as Claude Code runs it", () => {
   test("works outside a repository and without settings", () => {
     assert.equal(run(JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls && git status" }, cwd: "/" })).stdout, "");
   });
+});
+
+test("sed -i '' (macOS) is judged by its file, not by the empty word", () => {
+  const copy = path.join(main, ".claude/worktrees/copy-r1-breaker");
+  git(main, "worktree", "add", "-q", "--detach", copy);
+  put(copy, "try.txt");
+  put(feature, "try.txt");
+  assert.equal(checkShell("sed -i '' 's/x/y/' try.txt", copy, "breaker")?.decision ?? "fine", "fine");
+  assert.equal(checkShell("sed -i '' 's/x/y/' try.txt", feature, "breaker")?.decision, "deny");
+  rmSync(path.join(feature, "try.txt"));
 });

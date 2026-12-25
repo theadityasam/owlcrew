@@ -118,7 +118,7 @@ function checkFile(file, who) {
 function writesIn(cmd, args, dir, who) {
   const targets = args.filter((a, i) => args[i - 1] === ">" && a !== "/dev/null");
   if (cmd === "tee") targets.push(...args.filter((a) => !a.startsWith("-") && a !== ">"));
-  if ((cmd === "sed" || cmd === "perl") && args.some((a) => /^-\w*i/.test(a))) targets.push(...args.filter((a) => !a.startsWith("-") && existsSync(expand(a, dir))));
+  if ((cmd === "sed" || cmd === "perl") && args.some((a) => /^-\w*i/.test(a))) targets.push(...args.filter((a) => a && !a.startsWith("-") && existsSync(expand(a, dir))));
   if (/^(mv|cp)$/.test(cmd)) targets.push(...args.filter((a) => !a.startsWith("-") && a !== ">").slice(-1));
   for (const t of targets) {
     const r = checkFile(expand(t, dir), who);
