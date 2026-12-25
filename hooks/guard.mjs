@@ -51,7 +51,13 @@ export function checkShell(line, cwd, who, unproven = askForProofs) {
   };
   const person = (what) => (who ? deny(`${what}, so it is for the lead after the owner's yes. Report that it is needed.`) : ask(`${what}: the owner decides.`));
   let dir = cwd;
-  for (const words of commands(line)) {
+  const known = {};
+  for (const raw of commands(line)) {
+    const words = Object.assign(raw.map((w) => w.replace(/\$(?:\{(\w+)\}|(\w+))/g, (all, a, b) => known[a ?? b] ?? all)), { env: raw.env });
+    if (!words.length) {
+      Object.assign(known, words.env);
+      continue;
+    }
     const [name, ...args] = words;
     const cmd = path.basename(name);
     if (cmd === "cd" && args[0]) {

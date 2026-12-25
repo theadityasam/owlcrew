@@ -16,5 +16,6 @@ for (const [line, want] of [
   ["find . | xargs -n 1 rm -r", [["find", "."], ["rm", "-r"]]],
   ["if test -f x; then rm -r y; fi", [["test", "-f", "x"], ["rm", "-r", "y"], ["fi"]]],
   ["ls # rm -rf /", [["ls"]]],
+  ["G=/usr/bin/git; $G push", [[], ["$G", "push"]]],
 ])
   test(`reads ${JSON.stringify(line)}`, () => assert.deepEqual(commands(line).map((w) => [...w]), want));

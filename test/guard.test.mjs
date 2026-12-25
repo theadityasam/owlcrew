@@ -65,6 +65,8 @@ describe("never", () => {
     ["git push old feature", "somewhere else"],
     ["git push git@github.com:someone/other.git HEAD", "somewhere else"],
     ["git stash", "share one stash"],
+    ["G=/usr/bin/git; $G stash", "share one stash"],
+    ["export B=main; git push -f origin ${B}", "rewrite"],
     ["git stash pop", "share one stash"],
     ["cat .env.local", "secrets"],
     ["sed -n 1p < .env.local", "secrets"],
