@@ -1,0 +1,6 @@
+{
+  "name": "owlcrew",
+  "owner": { "name": "theadityasam" },
+  "description": "The owlcrew plugin",
+  "plugins": [{ "name": "owlcrew", "source": "./", "description": "Idea to live with a crew of agents, for one developer." }]
+}

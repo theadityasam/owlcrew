@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: finds-planted-bugs
+description: Two real bugs (the last day doesn't count, two payments at once spend the card twice) and one decoy (== 0)
+context:
+  scaffold_script: scaffold.sh

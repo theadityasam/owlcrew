@@ -1,0 +1,99 @@
+# owlcrew
+
+**One developer, a crew of agents, from idea to live.** A plugin for [Claude Code](https://code.claude.com).
+
+You say yes twice: to *what gets built* and to *what goes live*. In between, agents plan, build in parallel, use the real app like a customer, try to break it, throw out false alarms and repair what is real. Then the work comes back to you as a pull request with its evidence.
+
+```mermaid
+flowchart LR
+  you1(["You: an idea"]) --> planner["planner<br/>one-page spec"]
+  planner --> yes1{{"You: yes, build that"}}
+  yes1 --> builders["builders<br/>one slice each, side by side"]
+  builders --> lander["lander<br/>joins, checks, commits"]
+  lander --> verifier["verifier<br/>uses the app"]
+  lander --> breaker["breaker<br/>attacks it"]
+  lander -. risky change .-> security["security<br/>+ second breaker"]
+  verifier --> judge["judge<br/>repeats every claim"]
+  breaker --> judge
+  security --> judge
+  judge -- "real: repair, up to 3 rounds" --> builders
+  judge -- nothing left --> pr["pull request<br/>with proof"]
+  pr --> yes2{{"You: yes, merge"}}
+  yes2 --> live["live, watched,<br/>way back ready"]
+```
+
+## Start
+
+```text
+/plugin marketplace add theadityasam/owlcrew
+/plugin install owlcrew@owlcrew
+/owlcrew:setup
+```
+
+`setup` learns your repository, writes [`owlcrew.json`](docs/config.md) and builds the part that matters most: a skill with which agents can start and use *your* app. Then:
+
+```text
+/owlcrew:feature People can pause a check for a day
+```
+
+Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. Without them the lead runs the same steps itself.
+
+## Commands
+
+| You type | You get |
+| --- | --- |
+| `/owlcrew:feature <idea>` | The whole way, from a sentence to a pull request |
+| `/owlcrew:fix <problem>` | The bug seen, its cause found, repaired, and a test that keeps it away |
+| `/owlcrew:challenge` | An attack on a change or a plan. Only what was proven is reported |
+| `/owlcrew:release` | Pull request, checks, your yes, live, watched, way back |
+| `/owlcrew:optimize <number>` | One measured change at a time, kept or taken back, for as long as you like |
+| `/owlcrew:correct` | A mistake agents keep making becomes impossible, or fails a check |
+| `/owlcrew:upkeep` | The weekly chores |
+| `/owlcrew:setup` | Prepares a repository |
+
+## What holds it together
+
+**Proof belongs to exact code.** `owlcrew check`, every use of the app and every verdict are filed under a hash of the files. Change a line and the proof is gone. A pull request can't be opened until all of them exist for the code as it is:
+
+```console
+$ owlcrew status
+nobody has used this exact version of the app yet
+no review yet (look at: database change)
+```
+
+**Whoever judges didn't build it.** Verifier, breaker, security and judge can't edit the code. They report only what they made happen, with the command and its output. The judge runs each claim again.
+
+**Care grows with harm.** You name the files where a mistake can't be reverted: data, access, money, messages. Only those get the extra attackers.
+
+**A seat belt.** A hook looks at every command and edit:
+
+| Refused | Your yes first |
+| --- | --- |
+| Skipping checks, rewriting the main branch, `git stash` in shared folders, reading secrets, stopping programs by name, editing a migration that has run | Changing or pushing main, merging, the live server, real infrastructure, deleting what git can't bring back, databases that aren't test copies, loosening a check |
+
+Workers never get to ask: what needs your yes is refused for them and reported to the lead. The hook catches mistakes, not intent. [What it can't do](docs/why.md#what-a-hook-can-and-cant-do).
+
+## The crew
+
+| Role | Model | May change code | Commits |
+| --- | --- | --- | --- |
+| planner | Opus | no, writes the spec | no |
+| builder | Sonnet | its own files | no |
+| lander | Opus | yes | yes, the only one |
+| verifier | Sonnet | no | no |
+| breaker | Opus (the second one Fable) | no | no |
+| security | Opus | no | no |
+| judge | Opus | no | no |
+
+All of them read [one page of rules](skills/crew-rules/SKILL.md). To change a role, copy its file from `agents/` to your `.claude/agents/`.
+
+## What it costs, and does it help?
+MEASURED
+
+## Why like this?
+[docs/why.md](docs/why.md): what we learned from Lauren Tan, Garry Tan, Andrej Karpathy, Boris Cherny and Anthropic, and what we left out because the evidence was against it.
+
+## Contributing
+`npm test` runs in a few seconds and needs nothing installed. A change to a role or command needs its evals before and after (`claude plugin eval .`), because prompts that sound better often aren't.
+
+MIT licence.

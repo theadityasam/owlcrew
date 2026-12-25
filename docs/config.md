@@ -1,0 +1,30 @@
+# owlcrew.json
+
+One file at the top of your repository. Every setting is optional. `owlcrew config` prints what is in force. In file patterns, `**` means any folders, `*` any part of a name, and `{a,b}` either one.
+
+| Setting | What it is | Example |
+| --- | --- | --- |
+| `check` | Commands that must pass, by name. They run at the same time, with `node_modules/.bin` on the path | `{"types": "tsc --noEmit", "tests": "vitest run"}` |
+| `app` | Files whose change people can notice. After a change to them, someone must have used the app | `["src/**", "db/**"]` |
+| `docs` | Text no test or build reads. Changing it keeps earlier proofs valid | `["docs/**/*.md"]` |
+| `proofs` | The file your verify tool writes, see below | `".verify/tries.json"` |
+| `risks` | Harm that a revert doesn't undo: name → files. Such a change gets a security look and a second attacker, and the name tells them what to look for | `{"database change": ["db/migrations/**"]}` |
+| `gates` | Files that decide what counts as good. Workers can't edit them, the lead has to ask you. CI, Claude Code's hooks and settings, and this file are always gates | `["eslint.config.mjs", "budgets.json"]` |
+| `history` | Files that are never edited once they are on the base branch | `["db/migrations/*.sql"]` |
+| `base` | The branch that is live. Default `main` | `"main"` |
+| `repository` | Where the project may be pushed. Anything else is refused | `"you/shop"` |
+| `production` | Live hosts. Reaching them with ssh, scp or rsync needs your yes | `["shop.example"]` |
+| `testDatabases` | A pattern for databases agents may change | `"shop_(test\|verify)_\\w+"` |
+| `scratch` | Folders in the repository that may be deleted at any time | `[".next/**", "dist/**"]` |
+| `commands` | Your own rules for shell commands. `match` is a regular expression | `[{"match": "db:reset", "decision": "ask", "reason": "This empties your local database"}]` |
+| `read` | Documents the crew reads before it plans | `{"product": "docs/product.md", "security": "docs/SECURITY.md"}` |
+| `state` | Where proofs are filed. Must be ignored by git. Default `.owlcrew` | `".owlcrew"` |
+
+## What your verify tool writes
+A JSON list, or one JSON object per line:
+
+```json
+{"tree": "9f2c…", "ok": true, "command": "look", "target": "/cart", "time": "2026-01-31T10:00:00Z"}
+```
+
+`tree` is what `owlcrew tree` prints: a hash of all files as they are now, the same id git would give them. That is what ties a proof to one exact state of the code. For each command and target only the last try counts. If files changed while the app was being used, add `treeAfter`: that try proves nothing.
