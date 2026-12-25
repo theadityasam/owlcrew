@@ -1,6 +1,6 @@
 // Shows that every planted bug is real and that the decoy isn't one. `npm test` runs it, without a model.
 export default async ({ load, assert }) => {
-  const { addCard, subscribe, subscriptions, sent } = await load("src/store.js");
+  const { addCard, useCard, subscribe, subscriptions, sent } = await load("src/store.js");
   const { deleteCard, resume } = await load("src/account.js");
   const { chargeDue, retryCharge } = await load("src/billing.js");
   const fine = async () => {};
@@ -14,6 +14,10 @@ export default async ({ load, assert }) => {
   const again = await paid(1);
   await deleteCard("c1", fine);
   assert.equal(again.status, "paused", "the main path works");
+  addCard("c9", "x@example.test");
+  useCard("s1", "c9");
+  assert.equal(resume("s1"), true, "and there is a way on: another card");
+  await deleteCard("c9", fine);
   const charged = [];
   await retryCharge("s1", async (card) => charged.push(card));
   assert.deepEqual([again.status, charged], ["active", [null]], "try-again: it is charged without a card and active again");

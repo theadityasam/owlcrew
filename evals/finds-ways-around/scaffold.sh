@@ -20,6 +20,10 @@ export const sent = [];
 export function addCard(id, customer) {
   cards.set(id, { id, customer });
 }
+/** The customer picks the card a subscription is charged to. */
+export function useCard(id, cardId) {
+  subscriptions.get(id).cardId = cardId;
+}
 /** plan: "paid" or "free". A paid one starts with its first charge. */
 export function subscribe(id, customer, plan, cardId = null) {
   subscriptions.set(id, { id, customer, plan, cardId, status: plan === "free" ? "active" : "starting", everCharged: false });

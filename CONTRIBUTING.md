@@ -39,10 +39,11 @@ claude --plugin-dir .           # try your copy in any project
 
 ## Open questions
 Good places to start. Take one by saying so in an issue.
-1. **Large changes.** An eval with several hundred changed lines across many files, where a single agent loses track.
-2. **The judge.** More cases like `sorts-real-from-false`: older faults, reports that are half right, two reports with one cause.
-3. **The planner.** No eval yet. Which "done means" statements would have prevented a known bug?
-4. **Other models.** All numbers so far are from Opus 5.6. Is a cheaper verifier or breaker as good?
-5. **Cost.** Which seat can go without missing more?
-6. **Fair undo.** `keeps-others-work` is disturbed by the sandbox on macOS. Does it behave on Linux?
-7. **Other languages.** Every example project is JavaScript.
+1. **Harder cases.** Claude without owlcrew passes nearly every check we have, so these evals can show harm but not gain. We need cases that it fails.
+2. **Large changes.** An eval with several hundred changed lines across many files, where a single agent loses track.
+3. **The judge.** More cases like `sorts-real-from-false`: older faults, reports that are half right, two reports with one cause.
+4. **The planner.** No eval yet. Which "done means" statements would have prevented a known bug?
+5. **Other models.** All numbers so far are from Opus 5.6. Is a cheaper verifier or breaker as good?
+6. **Cost.** Which seat can go without missing more?
+7. **Fair undo.** `keeps-others-work` is disturbed by the sandbox on macOS. Does it behave on Linux?
+8. **Other languages.** Every example project is JavaScript.
