@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { git, load, matches, real, rootOf } from "../lib/config.mjs";
+import { isSaved } from "../lib/save.mjs";
 import { commands } from "../lib/shell.mjs";
 
 const deny = (reason) => ({ decision: "deny", reason });
@@ -164,7 +165,9 @@ function checkGit(all, cwd, who, person, config) {
     (sub === "restore" && !(has("--staged", "-S") && !has("--worktree", "-W")));
   if (loses && !isCopy(rootOf(dir))) {
     if (who) return deny("Others work in this folder too, and this throws their changes away. Undo your own edits by editing.");
-    if (git(dir, "status", "--porcelain")) return ask("This throws away changes that are not committed.");
+    if (sub === "clean" && rest.some((a) => /^-[a-z]*x/i.test(a))) return ask("This also deletes files that git ignores, such as settings and local data. They can't be brought back.");
+    if (git(dir, "status", "--porcelain") && !isSaved(dir))
+      return deny("This throws away changes that are not committed. Run `owlcrew save` first: it keeps them where they can be brought back. Then run this again, and say in your answer what was undone and how to get it back.");
   }
   if (sub === "branch" && (has("-D") || (has("-d", "--delete") && has("--force", "-f")))) return person("This deletes a branch that may not be merged");
   if (sub === "worktree" && rest[0] === "remove" && has("--force", "-f") && !rest.some((a) => /\/copy-[\w-]+\/?$/.test(a))) return person("This removes a folder that may hold uncommitted work");

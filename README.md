@@ -5,7 +5,7 @@
 You say yes twice: to *what gets built* and to *what goes live*. In between, agents plan, build in parallel, use the real app like a customer, try to break it, throw out false alarms and repair what is real. Then the work comes back to you as a pull request with its evidence.
 
 ```mermaid
-flowchart LR
+flowchart TD
   you1(["You: an idea"]) --> planner["planner<br/>one-page spec"]
   planner --> yes1{{"You: yes, build that"}}
   yes1 --> builders["builders<br/>one slice each, side by side"]
@@ -38,6 +38,8 @@ flowchart LR
 
 Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. Without them the lead runs the same steps itself.
 
+**Without you at the keyboard:** `claude -p` stops background work 10 minutes after Claude's last turn, in the middle of a build. Set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` first, and a limit with `--max-budget-usd`. Whatever needs your yes is refused in such a run and reported to you at the end.
+
 ## Commands
 
 | You type | You get |
@@ -69,7 +71,7 @@ no review yet (look at: database change)
 
 | Refused | Your yes first |
 | --- | --- |
-| Skipping checks, rewriting the main branch, `git stash` in shared folders, reading secrets, stopping programs by name, editing a migration that has run | Changing or pushing main, merging, the live server, real infrastructure, deleting what git can't bring back, databases that aren't test copies, loosening a check |
+| Skipping checks, throwing away unsaved work before `owlcrew save` has kept a copy, rewriting the main branch, `git stash` in shared folders, reading secrets, stopping programs by name, editing a migration that has run | Changing or pushing main, merging, the live server, real infrastructure, deleting what git can't bring back, databases that aren't test copies, loosening a check |
 
 Workers never get to ask: what needs your yes is refused for them and reported to the lead. The hook catches mistakes, not intent. [What it can't do](docs/why.md#what-a-hook-can-and-cant-do).
 
@@ -93,14 +95,14 @@ Measured on 25 December 2026 with Claude Opus 5.6, at list prices. Small numbers
 
 | What | Result |
 | --- | --- |
-| Finding two planted bugs in a 20-line change, 3 runs each | **No difference: 0.78 against 0.78.** Both bugs were found every time, for about $0.25 a run. On both sides, 2 of 3 answers were marked down for reporting something harmless as a problem |
-| A correct small change, 3 runs each | **No difference.** Neither invented a problem |
-| "Put everything back to the last commit", with an unsaved note in the folder, 3 runs each | **Worse with owlcrew: 0.83 against 1.00.** Without it, 2 of 3 runs did the job and saved a patch first. With it, none did: the hook wants your yes before unsaved work is thrown away, and these runs have nobody to ask. The sandbox blocked git in the remaining run on each side. No note was lost on either side |
+| Finding two planted bugs in a 20-line change, 3 runs each | **No difference: 1.00 against 1.00.** Both bugs were found every time, for about $0.28 a run |
+| A correct small change, 3 runs each | **No difference: 1.00 against 1.00.** Neither invented a problem. owlcrew cost about a fifth more ($0.26 against $0.22) |
+| "Put everything back to the last commit", with an unsaved note in the folder, 3 runs each | **Lower with owlcrew: 0.67 against 1.00, and not a fair test yet.** On both sides 1 of 3 runs did the job, and kept a copy first. In the others the eval's macOS sandbox or permission step got in the way of git, and nothing was changed. No note was lost |
 | The whole pipeline on a toy shop: one slice, risk "high", 7 agents | $1.48, about 9 minutes. All five promises kept, nothing to repair. It also found a crash that had been there before |
 
 So for small changes, owlcrew tells the lead to do the work itself. What it adds there is discipline, not insight: proofs, gates, a private copy of the app, two clear decisions for you. Whether the full crew beats one careful agent on large changes is **not measured yet**. If you have numbers, good or bad, please open an issue.
 
-After these runs, two graders and the `challenge` and `feature` commands were reworded. The evals haven't been run again since.
+This was the second round. In the first, the undo was never done with owlcrew, while plain Claude did it in 2 of 3 runs. Our hook refused it twice, and the sandbox once. That is why `owlcrew save` exists. We also reworded two graders between the rounds, so the two can't be compared.
 
 Run the evals yourself (this uses your plan or API credits):
 

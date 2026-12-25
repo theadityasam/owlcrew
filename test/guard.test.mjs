@@ -5,6 +5,7 @@ import path from "node:path";
 import { after, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { checkShell, decide } from "../hooks/guard.mjs";
+import { save } from "../lib/save.mjs";
 import { project, put } from "./helpers.mjs";
 
 const { main, feature, end } = project(
@@ -118,8 +119,15 @@ describe("the owner decides: the lead asks, a worker is refused", () => {
     assert.equal(says("git reset --hard"), "fine");
     assert.equal(says("git reset --hard", "builder"), "deny");
     put(feature, "new/file.txt");
-    assert.equal(says("git reset --hard"), "ask");
-    assert.equal(says("git clean -fd"), "ask");
+    assert.equal(says("git reset --hard"), "deny");
+    assert.equal(says("git clean -fd"), "deny");
+    save(feature);
+    assert.equal(says("git reset --hard"), "fine");
+    assert.equal(says("git clean -fd"), "fine");
+    assert.equal(says("git clean -fdx"), "ask");
+    assert.equal(says("git reset --hard", "builder"), "deny");
+    put(feature, "new/file.txt", "changed since\n");
+    assert.equal(says("git reset --hard"), "deny");
     assert.equal(says("rm -r new"), "ask");
     assert.equal(says("rm -r new", "builder"), "deny");
     assert.equal(says("rm -r $X", "builder"), "deny");
