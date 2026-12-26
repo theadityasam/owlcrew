@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { launch } from "../lib/app/browser.mjs";
 import { counts } from "../lib/app/features.mjs";
 import { parse } from "../lib/app/main.mjs";
 import { git, project, put } from "./helpers.mjs";
@@ -186,4 +187,17 @@ test("reports of Playwright count too, and options are read", () => {
   assert.deepEqual(parse(["/cart", "--as", "visitor", "--mobile"], "main"), { rest: ["/cart"], options: { as: "visitor", mobile: true, dark: false, affected: false, base: "main" } });
   assert.throws(() => parse(["--as"], "main"), /needs a value/);
   assert.throws(() => parse(["--dakr"], "main"), /Unknown option/);
+});
+
+test("without a downloaded browser the installed Chrome is used, and other errors stay what they are", async () => {
+  const chromium = (error, chrome = true) => ({
+    launch: async (o) => {
+      if (o?.channel === "chrome" && chrome) return "chrome";
+      throw new Error(error);
+    },
+  });
+  assert.equal(await launch(chromium("Executable doesn't exist at /x")), "chrome");
+  await assert.rejects(launch(chromium("Executable doesn't exist at /x", false)), /no browser to look with/);
+  await assert.rejects(launch(chromium("crashed")), /crashed/);
+  await assert.rejects(launch(chromium("Executable doesn't exist at /x"), { channel: "msedge" }), /Executable/); // the project's own choice
 });

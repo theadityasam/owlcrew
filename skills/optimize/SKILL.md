@@ -27,6 +27,6 @@ Several ideas that don't touch each other can go to `owlcrew:builder` agents in 
 
 **5. Stop** when the target is met and the fewest tries are done, when the limit is reached, or when what is left isn't worth its cost. Never move the target.
 
-Then `owlcrew:breaker` on the sum of the changes, and `/owlcrew:release`. If the project keeps budgets, propose lowering the limit so that the win stays.
+Then `owlcrew:breaker` on the sum of the changes, and `${CLAUDE_PLUGIN_ROOT}/skills/release/SKILL.md`. If the project keeps budgets, propose lowering the limit so that the win stays.
 
 **Tell the owner:** from what to what, what helped, what didn't, what you would try next.

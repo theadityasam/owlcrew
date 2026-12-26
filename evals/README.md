@@ -29,6 +29,15 @@ node scripts/eval-results.mjs evals/results/<time>/aggregate-result.json --model
 
 That keeps scores, costs and which checks were missed. It keeps no answers, paths or names. Results that make owlcrew look bad are as welcome as the others.
 
+## Does the right thing start?
+Agents decide themselves when to use the crew, so that has to be right too: a wish should start `feature`, a bug `fix`, and a question or a typo nothing.
+
+```bash
+node scripts/starts.mjs            # ten requests, 3 runs each. This uses your plan or API credits
+```
+
+The requests are in [starts.json](starts.json). Each goes to Claude in a small throwaway shop, which is stopped as soon as it is clear what it does. On 26 December 2026, with Opus 5.6: **30 of 30 right**. Ten easy requests, so add ones that it gets wrong.
+
 ## Add a case
 The best cases come from life: a bug that got past the crew, rebuilt small, in a made-up project with made-up names. Never copy private code.
 

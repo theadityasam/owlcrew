@@ -38,6 +38,9 @@ describe("what agents do all day stays free", () => {
     "rm -rf .next node_modules /tmp/abc",
     "rm -rf src",
     "rm notes.txt",
+    "D=$(mktemp -d); node x.mjs $D; rm -rf $D",
+    'D="$(mktemp -d)" && rm -r "$D/data"',
+    "T=$(mktemp -d -t shop); rm -rf ${T}",
     "node --env-file=.env.local --import tsx scripts/costs.ts",
     "cat .env.example",
     "ls -la .env.local",
@@ -131,6 +134,10 @@ describe("the owner decides: the lead asks, a worker is refused", () => {
     assert.equal(says("rm -r new"), "ask");
     assert.equal(says("rm -r new", "builder"), "deny");
     assert.equal(says("rm -r $X", "builder"), "deny");
+    // only what mktemp has just made, and only that
+    for (const line of ["D=$(mktemp -d); D=$(pwd); rm -rf $D", "D=$(mktemp -d ./x.XXXX); rm -rf $D", "D=$(mktemp -d; echo ~); rm -rf $D", "D=$(mktemp -d -p src); rm -rf $D", "D=$(mktemp -d); rm -rf $D/*", "rm -rf $D; D=$(mktemp -d)"])
+      assert.equal(says(line), "ask", line);
+    assert.equal(says("D=$(mktemp -d); rm -rf $D/../../"), "deny");
     rmSync(path.join(feature, "new"), { recursive: true });
   });
 });

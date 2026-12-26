@@ -1,23 +1,49 @@
 ---
 name: setup
-description: Prepares a repository for owlcrew - finds its checks, risks and gates, writes owlcrew.json and a verify skill, and proves both work.
-disable-model-invocation: true
+description: Prepares a repository for owlcrew - finds its checks and risks, writes owlcrew.json and the description of a private copy of the app, and proves both. Other owlcrew skills run it when `owlcrew doctor` says that setup is missing. Not for setting up anything else.
 ---
 # Setup
 
-Learn the repository first, ask only what it can't tell you. `docs/config.md` in the plugin (`${CLAUDE_PLUGIN_ROOT}/docs/config.md`) explains every setting.
+The owner shouldn't have to know that this exists. They get one question, and everything else is yours to find out.
 
-1. **owlcrew.json** at the top of the repository.
-   - `check`: the commands for types, lint and tests that CI runs. Run each once. They run at the same time, so they mustn't share a port, a folder or a database.
-   - `app`: files whose change people can notice. `docs`: text that no test or build reads.
-   - `risks`: harm that a revert doesn't undo. Go through the code for: migrations, sign-in, permissions, encryption, deletion, payments, messages to people, what is sent to other services, deployment.
-   - `gates`: files that define "good": CI, lint and test settings, budgets, architecture tests.
-   - `history`: migrations. `production`: the live hosts. `repository`: where it may be pushed.
-   - Add the state folder to `.gitignore`.
-2. **The private copy**, `.claude/skills/verify/`. This matters more than everything else here: a crew that can't use the app can only guess. `owlcrew app` does the work. Read `${CLAUDE_PLUGIN_ROOT}/docs/app.md`, then write
-   - `app.mjs`: the services and how to know that they are ready, every setting, the data, how a person signs in, how to run one end-to-end test. No real key and no real outside service: give it made-up values and stand-ins. The database name must contain the copy's id and match `testDatabases`.
-   - `features.json` and a page for each feature.
-   - `SKILL.md`: short. Name and description, that `owlcrew app` is the way, what is special about this app, and what counts as proof here.
-   If the project already has a tool that does this, keep it and name its file under `proofs` in owlcrew.json instead.
-3. **Prove it.** Run `owlcrew check`. `owlcrew app up`, look at one page and open the picture, run one feature, `owlcrew app down`, and see that nothing is left running. Do it in two folders at once. Put a bug in on purpose: does a check or the feature's test see it? Take it out.
-4. Commit on a branch and show the owner the risks and gates you found. Those lists are theirs to correct.
+`owlcrew doctor` says what is missing. If the setup waits on another branch, take that commit over as it says and stop here.
+
+## 1. Look, and write nothing yet
+Read the README, CI, package files, migrations and the main folders of the code. Run each check once. Find out how the app starts and what it needs. `${CLAUDE_PLUGIN_ROOT}/docs/config.md` explains every setting, `${CLAUDE_PLUGIN_ROOT}/docs/app.md` the private copy.
+
+## 2. Ask once
+In under 20 lines, in plain words:
+- what counts as passing: the checks you found
+- **where a mistake can't be taken back**, with the files: migrations, sign-in, permissions, encryption, deletion, payments, messages to people, what goes to other services, deployment. Unsure about one? Put it in and say so
+- how agents will start a private copy, and which outside services get a stand-in
+- what is missing on this computer and what that costs, from the notes of `owlcrew doctor`
+- what is added to the repository: `owlcrew.json` and `.claude/skills/verify/`
+
+End with one question: is this right, and shall I set it up? Then wait. Don't mix it with questions about the work itself.
+
+**No?** Then do what they asked for without owlcrew's proofs, say that once, and don't ask again in this session.
+
+## 3. Write
+In the folder of the work it is for (`owlcrew copy new <name>`), or on a branch of its own if there is none.
+
+**owlcrew.json** at the top of the repository.
+- `check`: the commands for types, lint and tests that CI runs. They run at the same time, so they mustn't share a port, a folder or a database.
+- `app`: files whose change people can notice. `docs`: text that no test or build reads.
+- `risks`: the list the owner has seen.
+- `gates`: files that define "good": CI, lint and test settings, budgets, architecture tests.
+- `history`: migrations. `production`: the live hosts. `repository`: where it may be pushed.
+
+**The private copy**, `.claude/skills/verify/`. This matters more than everything else here: a crew that can't use the app can only guess.
+- `app.mjs`: the services and how to know that they are ready, every setting, the data, how a person signs in, how to run one end-to-end test. No real key and no real outside service: made-up values and stand-ins. The database name must contain the copy's id and match `testDatabases`.
+- `features.json` and a page for each feature people use. A few true ones are better than many guessed ones.
+- `SKILL.md`, short: name and description, that `owlcrew app` is the way, what is special about this app, what counts as proof here.
+
+Is there a tool that does this already? Keep it and name its file under `proofs` in owlcrew.json instead. Nothing that can be started, such as a library? Leave the folder out.
+
+## 4. Prove it
+`owlcrew doctor` has nothing left to do, and `owlcrew check` passes. `owlcrew app up`, look at one page and open the picture, run one feature, `owlcrew app down`, and see that nothing is left running. Put a bug in on purpose: does a check or the feature's test see it? Take it out.
+
+A check that failed before you came is not yours to hide. Say so, and leave it in.
+
+## 5. Keep it
+Commit it alone, as the first commit: "Set up owlcrew". From then on the guard asks before anyone changes these files. Go straight back to the work that led here. In your next message to the owner, one line: it is set up, and anything that turned out different from what they said yes to.

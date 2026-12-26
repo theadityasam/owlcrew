@@ -27,38 +27,40 @@ flowchart TD
 ```text
 /plugin marketplace add theadityasam/owlcrew
 /plugin install owlcrew@owlcrew
-/owlcrew:setup
 ```
 
-`setup` learns your repository, writes [`owlcrew.json`](docs/config.md) and describes the part that matters most: how agents start and use a [private copy of *your* app](docs/app.md). Then:
+Then say what you want, in your own words:
 
 ```text
-/owlcrew:feature People can pause a check for a day
+People can pause a check for a day
 ```
 
-Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. Without them the lead runs the same steps itself.
+**There is no setup to learn.** The first time a change is large enough to need it, the agent studies your project and asks you one question: is this what must pass, and are these the files where a mistake can't be taken back? After your yes it writes [`owlcrew.json`](docs/config.md) and describes how to start a [private copy of *your* app](docs/app.md). A small change is simply made, with your own tests.
+
+Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. What is missing doesn't stop the work: the agent says what it costs you.
 
 **Without you at the keyboard:** `claude -p` stops background work 10 minutes after Claude's last turn, in the middle of a build. Set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` first, and a limit with `--max-budget-usd`. Whatever needs your yes is refused in such a run and reported to you at the end.
 
-**Updates.** Every push to this repository is a new version. You get it when you ask for it, then restart Claude Code. Use the scope you installed with (`project` or `user`):
+**Updates.** Every push to this repository is a new version. Once a day a hook asks GitHub for the newest commit, and Claude offers you the update when the work is done, never in the middle. Nothing about you is sent, and `OWLCREW_NO_NEWS=1` turns it off. By hand, then restart Claude Code:
 
 ```bash
 claude plugin marketplace update owlcrew
-claude plugin update owlcrew@owlcrew --scope project
+claude plugin update owlcrew@owlcrew
 ```
 
 ## Commands
+Agents start the first five by themselves when you ask for such a thing. The last three wait until you type them, because they go live or can run for hours.
 
-| You type | You get |
+| Command | You get |
 | --- | --- |
 | `/owlcrew:feature <idea>` | The whole way, from a sentence to a pull request |
 | `/owlcrew:fix <problem>` | The bug seen, its cause found, repaired, and a test that keeps it away |
 | `/owlcrew:challenge` | An attack on a change or a plan. Only what was proven is reported |
+| `/owlcrew:correct` | A mistake agents keep making becomes impossible, or fails a check |
+| `/owlcrew:setup` | Prepares a repository. `feature` and `fix` do it when it is needed |
 | `/owlcrew:release` | Pull request, checks, your yes, live, watched, way back |
 | `/owlcrew:optimize <number>` | One measured change at a time, kept or taken back, for as long as you like |
-| `/owlcrew:correct` | A mistake agents keep making becomes impossible, or fails a check |
 | `/owlcrew:upkeep` | The weekly chores |
-| `/owlcrew:setup` | Prepares a repository |
 
 ## What holds it together
 

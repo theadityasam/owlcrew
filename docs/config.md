@@ -18,7 +18,7 @@ One file at the top of your repository. Every setting is optional. `owlcrew conf
 | `scratch` | Folders in the repository that may be deleted at any time | `[".next/**", "dist/**"]` |
 | `commands` | Your own rules for shell commands. `match` is a regular expression | `[{"match": "db:reset", "decision": "ask", "reason": "This empties your local database"}]` |
 | `read` | Documents the crew reads before it plans | `{"product": "docs/product.md", "security": "docs/SECURITY.md"}` |
-| `state` | Where proofs are filed. Must be ignored by git. Default `.owlcrew` | `".owlcrew"` |
+| `state` | Where proofs are filed. It ignores itself, so there is nothing to add to `.gitignore`. Default `.owlcrew` | `".owlcrew"` |
 
 ## If you use a tool of your own
 [`owlcrew app`](app.md) files its tries itself. Another tool writes a JSON list, or one JSON object per line:

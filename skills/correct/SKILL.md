@@ -17,6 +17,6 @@ A rule that nothing enforces will be broken by the next agent, which has seen on
    4. *Is caught before release.* A test, a budget, a check in CI.
    5. *Is written down.* Only for judgment. One line in CLAUDE.md, and remove a line that a check has made useless.
 3. **Prove it.** Put the real old mistake back: the new check must fail, with a message that would have helped you. Take it out again: all is well.
-4. Checks are gates, so the owner agrees to them. Show each: the mistake, how often, the step chosen, the message it prints. Then `/owlcrew:release`.
+4. Checks are gates, so the owner agrees to them. Show each: the mistake, how often, the step chosen, the message it prints. Then `${CLAUDE_PLUGIN_ROOT}/skills/release/SKILL.md`.
 
 A finding about owlcrew's own instructions goes the same way: change the smallest thing, run its evals before and after, and keep it only if they got better.

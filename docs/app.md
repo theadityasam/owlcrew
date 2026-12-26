@@ -57,6 +57,7 @@ export default {
 | `check` | More for `doctor`: `[{ ok, text }]` |
 | `reserved` | Ports that belong to you |
 | `people` | Who can sign in. The first one is used unless `--as` says otherwise |
+| `browser` | Options for Playwright's `launch`. Without it: Playwright's own Chromium, or the installed Google Chrome if that was never downloaded |
 | `dark` | `async (context) => {}`, if dark mode needs more than the browser's preference |
 | `noise` | `[{ match: /…/, why: "…" }]`: known console errors to leave out |
 | `info` | More lines for `up` to print |
