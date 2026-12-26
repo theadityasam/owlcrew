@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const CREW = /^owlcrew:(feature|fix|setup|challenge|build)$/;
+const CREW = /^owlcrew:(feature|fix|setup|challenge|build|remove)$/;
 const ENOUGH = 6; // tool calls without a skill: it is doing the work itself
 
 const SHOP = {

@@ -35,7 +35,7 @@ Then say what you want, in your own words:
 People can pause a check for a day
 ```
 
-**There is no setup to learn.** The first time a change is large enough to need it, the agent studies your project and asks you one question: is this what must pass, and are these the files where a mistake can't be taken back? After your yes it writes [`owlcrew.json`](docs/config.md) and describes how to start a [private copy of *your* app](docs/app.md). A small change is simply made, with your own tests.
+**There is no setup to learn.** The first time a change is large enough to need it, the agent studies your project and asks you one question: is this what must pass, and are these the files where a mistake can't be taken back? After your yes it writes one folder, [`.owlcrew/`](docs/config.md), with your settings and how to start a [private copy of *your* app](docs/app.md). A small change is simply made, with your own tests.
 
 Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. What is missing doesn't stop the work: the agent says what it costs you.
 
@@ -48,8 +48,10 @@ claude plugin marketplace update owlcrew
 claude plugin update owlcrew@owlcrew
 ```
 
+**Removing it.** Say "remove owlcrew" *before* you uninstall the plugin: Claude Code doesn't tell a plugin that it is going. The agent shows what goes and what stays, asks once, stops running copies, cleans the project and uninstalls itself. Your branches, specs, tests and saved work stay.
+
 ## Commands
-Agents start the first five by themselves when you ask for such a thing. The last three wait until you type them, because they go live or can run for hours.
+Agents start the first six by themselves when you ask for such a thing. The last three wait until you type them, because they go live or can run for hours.
 
 | Command | You get |
 | --- | --- |
@@ -58,6 +60,7 @@ Agents start the first five by themselves when you ask for such a thing. The las
 | `/owlcrew:challenge` | An attack on a change or a plan. Only what was proven is reported |
 | `/owlcrew:correct` | A mistake agents keep making becomes impossible, or fails a check |
 | `/owlcrew:setup` | Prepares a repository. `feature` and `fix` do it when it is needed |
+| `/owlcrew:remove` | Takes owlcrew out again, with everything it left behind |
 | `/owlcrew:release` | Pull request, checks, your yes, live, watched, way back |
 | `/owlcrew:optimize <number>` | One measured change at a time, kept or taken back, for as long as you like |
 | `/owlcrew:upkeep` | The weekly chores |

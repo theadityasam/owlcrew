@@ -1,6 +1,10 @@
 # Automatic setup
 
-**State:** proposed
+**State:** built on 26 December 2026. What was seen, with Opus 5.6:
+- Ten everyday requests, 3 runs each: **30 of 30** started the right thing, or nothing ([evals/starts.json](../evals/starts.json)).
+- Two bigger wishes in a small shop without owlcrew: exactly one question before the plan. After *yes*, a setup that caught both of two planted bugs, one commit, nothing left running. After *no*, the plan without any setup.
+- A small wish was built without setup, which was offered in the last lines. The first version of the rule also skipped it for customer accounts, because the *shop* was small. Now the possible harm decides.
+- **Not seen yet:** a project that isn't JavaScript, and an owner who corrects the list.
 
 ## Why
 owlcrew is for agents, but a person still has to know its commands and run its setup. Six of its nine skills can only be started by typing their name.
@@ -14,8 +18,8 @@ They open their project and write "people should be able to pause a check". The 
 - Silent updates. A new prompt must not arrive in the middle of a job.
 
 ## Steps
-1. **Setup starts by itself.** `feature` and `fix` run it when `owlcrew.json` is missing, instead of offering it and stopping.
-2. **One question instead of several.** `owlcrew.json` and `app.mjs` are gates, so the guard asks for each edit. Setup prepares both, shows them together and gets one yes.
+1. **Setup starts by itself.** `feature` and `fix` run it when `.owlcrew/config.json` is missing, instead of offering it and stopping.
+2. **One question instead of several.** `config.json` and `app.mjs` are gates, so the guard asks for each edit. Setup prepares both, shows them together and gets one yes.
 3. **Plain requests start the right skill.** Allow the agent to start `feature` and `fix` itself, with descriptions that also say when *not* to. A question or a typo must not start a crew. `release` and `optimize` stay typed: one goes live, the other can run for hours.
 4. **It says when it is out of date.** A note at the start of a session, at most once a day, with the offer to update.
 5. **It works without extras.** No workflows switched on, no GitHub CLI, no Playwright: say what is missing, what that costs, and carry on.

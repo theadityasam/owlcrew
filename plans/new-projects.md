@@ -18,7 +18,7 @@ In an empty folder they write "a site where people can book my dog walks". They 
 2. **Tell new from existing.** Empty, or only notes and pictures: new. Anything that runs: existing. In doubt, ask.
 3. **The planner learns to choose.** Without code to trace, it proposes the technology: common, stable, few parts, versions checked and not remembered. It names one alternative and why not.
 4. **A base, built by one agent:** the smallest true version of the main page, storage if it is needed, sign-in only if the first version needs it, one test of each kind, CI.
-5. **Prepared for the crew** in the same step: `owlcrew.json`, `app.mjs`, a map with one feature.
+5. **Prepared for the crew** in the same step: the folder `.owlcrew/` with a map with one feature.
 6. **An attack before the second feature.** A mistake in the base is copied into everything after it.
 
 ## Done means

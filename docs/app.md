@@ -27,7 +27,7 @@ export default async ({ page, web, url, shot, log }) => {
 ```
 
 ## What your project says about itself
-Everything above comes with the plugin. Your project has one file, `.claude/skills/verify/app.mjs`. `/owlcrew:setup` writes it:
+Everything above comes with the plugin. Your project has one file, `.owlcrew/app.mjs`. `/owlcrew:setup` writes it:
 
 ```js
 export default {

@@ -1,17 +1,15 @@
 # Plans
 
-What owlcrew should become next, one page each. **None of these is built yet.** A plan can change until someone starts it. What was already decided, and on what evidence, is in [docs/decisions.md](../docs/decisions.md).
+What owlcrew should become next, one page each. A plan can change until someone starts it. What was already decided, and on what evidence, is in [docs/decisions.md](../docs/decisions.md).
 
 | Plan | In one sentence | Needs | State |
 | --- | --- | --- | --- |
-| [Automatic setup](automatic-setup.md) | You say what you want, and the agent does the rest | | Proposed, first |
+| [Automatic setup](automatic-setup.md) | You say what you want, and the agent does the rest | | **Built** |
 | [New projects](new-projects.md) | From an empty folder to an app the crew can work on | Automatic setup | Proposed |
 | [Codex](codex.md) | The same crew in OpenAI's coding agent | Automatic setup | Proposed |
 | [Cheaper runs](cheaper-runs.md) | Less reading, less waiting, narrower roles | A large example, to measure with | Proposed |
 | [Does it help?](does-it-help.md) | Evals that plain Claude fails, and one fair comparison | | Open to anyone |
 | [Task queue](task-queue.md) | A list of small tasks, one agent on each | Cheaper runs | Later |
-
-*Automatic setup* and *Does it help?* don't touch each other, so two people can work on them at once.
 
 ## Work on one
 1. Say so in an issue, with the plan's name.

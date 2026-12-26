@@ -18,7 +18,7 @@ test("agents may start what plain words ask for, and a person starts what goes l
   const typed = readdirSync(new URL("../skills", import.meta.url)).filter((s) => read(`skills/${s}/SKILL.md`).includes("\ndisable-model-invocation: true\n"));
   assert.deepEqual(typed.sort(), ["optimize", "release", "upkeep"]);
   // the Skill tool refuses those three, so another skill has to point at the file
-  for (const s of ["feature", "fix", "setup", "correct", "challenge", "optimize"]) {
+  for (const s of ["feature", "fix", "setup", "correct", "challenge", "optimize", "remove"]) {
     const text = read(`skills/${s}/SKILL.md`);
     assert.doesNotMatch(text, /`\/owlcrew:(release|optimize|upkeep)`/, s);
     for (const [, file] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+\w)/g)) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `${s}: ${file}`);

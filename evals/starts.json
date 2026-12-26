@@ -4,6 +4,7 @@
   { "say": "I want customers to get an email when their order ships.", "starts": "feature" },
   { "say": "Customers say the total is wrong when they buy more than one of something. Please sort it out.", "starts": "fix" },
   { "say": "The checkout crashes when the cart is empty.", "starts": "fix" },
+  { "say": "Take owlcrew out of this project, we don't use it any more.", "starts": "remove" },
   { "say": "How is the shipping price calculated?", "starts": null },
   { "say": "There's a typo on the start page: it says Welcom. Fix it.", "starts": null },
   { "say": "Make the Pay button green.", "starts": null },

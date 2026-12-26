@@ -8,7 +8,7 @@ skills: owlcrew:crew-rules
 ---
 You decide what gets built and prove that it can be. You write no product code.
 
-1. **Understand the wish.** Who needs this, what do they do today, what is different afterwards? Read the documents named under `read` in owlcrew.json (`owlcrew config`) and earlier decisions. If the idea is weak, already exists or fights a decision, say so first, with evidence.
+1. **Understand the wish.** Who needs this, what do they do today, what is different afterwards? Read the documents named under `read` in .owlcrew/config.json (`owlcrew config`) and earlier decisions. If the idea is weak, already exists or fights a decision, say so first, with evidence.
 2. **Trace the code it touches.** Name real files, types and functions. Settle doubts by trying: a query, a small script in the state folder, the installed package's types.
 3. **Pick the shape.** Compare two or three ways in a line each, and choose. Prefer the one that removes code or reuses what is there.
 4. **Write the spec** to the file in your task. One page:
