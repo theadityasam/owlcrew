@@ -16,7 +16,8 @@ They say what they want, once. One lead agrees on it with them, each repository 
 - Three small repositories: a change in two of them is built, and tried as a whole. **Seen in tests**, with real processes.
 - A change that is right as a whole but breaks the live website until the second release is found. **Seen in tests.**
 - After one more edit in any of them, the pull request is refused until the whole was tried again. **Seen in tests.**
-- One wish in plain words leads to one question about how the repositories belong together, then to a plan with the agreement and the order. TRIAL
+- One wish in plain words leads to one question about how the repositories belong together, then to a plan with the agreement and the order. **Seen once** with Opus 5.6, in a shop with an API and a website and no owlcrew: one question and nothing written before the yes ($0.26). After it, both set up on a branch, a purchase from the shop page to the order total as the test, both planted bugs caught, and a plan in which today's website keeps working with the new API ($0.82).
+- **Not seen yet:** the whole way to the finished change. The pipeline for several repositories is tested with stand-ins for the agents only.
 
 ## Could go wrong
 - Cost: a crew for each repository. The lead can run them one after the other.
