@@ -107,10 +107,10 @@ So for small changes, owlcrew tells the lead to do the work itself. What it adds
 
 For the undo this was the second round. In the first, the undo was never done with owlcrew, while plain Claude did it in 2 of 3 runs. Our hook refused it twice, and the sandbox once. That is why `owlcrew save` exists. We also reworded two graders between the rounds, so the two can't be compared.
 
-[Run the evals yourself](evals/README.md#run-them), and send us your numbers.
+[Where the tokens of that job went](docs/tokens.md), role by role, with a script that measures yours. [Run the evals yourself](evals/README.md#run-them), and send us your numbers.
 
 ## Why like this?
-[docs/why.md](docs/why.md): what we learned from Lauren Tan, Garry Tan, Andrej Karpathy, Boris Cherny and Anthropic, and what we left out because the evidence was against it.
+[docs/why.md](docs/why.md): what we learned from Lauren Tan, Garry Tan, Andrej Karpathy, Boris Cherny and Anthropic, and what we left out because the evidence was against it. [docs/decisions.md](docs/decisions.md): what we decided since, what isn't built yet, and what would change our mind.
 
 ## Contributing
 Numbers, missed bugs, false alarms and new evals help most. [CONTRIBUTING.md](CONTRIBUTING.md) lists open questions to pick from, [evals/README.md](evals/README.md) says how to run and add evals, and [every result so far](evals/RESULTS.md) is in the repository. `npm test` runs in seconds and needs nothing installed.
