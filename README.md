@@ -30,7 +30,7 @@ flowchart TD
 /owlcrew:setup
 ```
 
-`setup` learns your repository, writes [`owlcrew.json`](docs/config.md) and builds the part that matters most: a skill with which agents can start and use *your* app. Then:
+`setup` learns your repository, writes [`owlcrew.json`](docs/config.md) and describes the part that matters most: how agents start and use a [private copy of *your* app](docs/app.md). Then:
 
 ```text
 /owlcrew:feature People can pause a check for a day
@@ -39,6 +39,13 @@ flowchart TD
 Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. Without them the lead runs the same steps itself.
 
 **Without you at the keyboard:** `claude -p` stops background work 10 minutes after Claude's last turn, in the middle of a build. Set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` first, and a limit with `--max-budget-usd`. Whatever needs your yes is refused in such a run and reported to you at the end.
+
+**Updates.** Every push to this repository is a new version. You get it when you ask for it, then restart Claude Code. Use the scope you installed with (`project` or `user`):
+
+```bash
+claude plugin marketplace update owlcrew
+claude plugin update owlcrew@owlcrew --scope project
+```
 
 ## Commands
 
@@ -62,6 +69,8 @@ $ owlcrew status
 nobody has used this exact version of the app yet
 no review yet (look at: database change)
 ```
+
+**Agents use the app, not only its tests.** `owlcrew app up` starts a copy of your app for each folder, with its own ports, settings and data. Agents sign in, click, take pictures and run the end-to-end tests of what they touched. [How it works](docs/app.md).
 
 **Whoever judges didn't build it.** Verifier, breaker, security and judge can't edit the code. They report only what they made happen, with the command and its output. The judge runs each claim again.
 

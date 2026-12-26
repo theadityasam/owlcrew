@@ -27,6 +27,7 @@ claude --plugin-dir .           # try your copy in any project
 | `skills/` | The commands people type, and `crew-rules`, which every role reads |
 | `workflows/build.js` | The pipeline: build, land, prove, repair |
 | `hooks/`, `lib/`, `bin/` | The guard, the proofs, the `owlcrew` command. Plain Node, no packages |
+| `lib/app/` | `owlcrew app`: the private copy that agents use |
 | `evals/` | Accuracy: example projects with known bugs, and [every result so far](evals/RESULTS.md) |
 | `docs/why.md` | Why it is built this way, and what was left out |
 | `docs/decisions.md` | What was decided since, and what would prove it wrong |
@@ -37,6 +38,7 @@ claude --plugin-dir .           # try your copy in any project
 - **A code change needs a test** that fails without it.
 - **Removing is welcome.** A role, rule or sentence that measures no gain can go.
 - **Say who wrote it.** Work by agents is fine. You have read it and you stand behind it.
+- **No version numbers.** Each commit is a version. A fixed number would keep updates from everybody.
 - One change per pull request. No new packages without a very good reason.
 
 ## Open questions

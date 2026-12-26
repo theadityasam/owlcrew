@@ -1,6 +1,5 @@
 {
   "name": "owlcrew",
-  "version": "0.1.0",
   "description": "A crew of agents that takes one developer from idea to live: plan, build, use the real app, try to break it, release, look after it.",
   "author": { "name": "theadityasam", "url": "https://github.com/theadityasam" },
   "homepage": "https://github.com/theadityasam/owlcrew",

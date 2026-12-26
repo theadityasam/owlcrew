@@ -7,9 +7,9 @@ One file at the top of your repository. Every setting is optional. `owlcrew conf
 | `check` | Commands that must pass, by name. They run at the same time, with `node_modules/.bin` on the path | `{"types": "tsc --noEmit", "tests": "vitest run"}` |
 | `app` | Files whose change people can notice. After a change to them, someone must have used the app | `["src/**", "db/**"]` |
 | `docs` | Text no test or build reads. Changing it keeps earlier proofs valid | `["docs/**/*.md"]` |
-| `proofs` | The file your verify tool writes, see below | `".verify/tries.json"` |
+| `proofs` | Only if you don't use [`owlcrew app`](app.md): the file your own tool writes, see below | `".verify/tries.json"` |
 | `risks` | Harm that a revert doesn't undo: name → files. Such a change gets a security look and a second attacker, and the name tells them what to look for | `{"database change": ["db/migrations/**"]}` |
-| `gates` | Files that decide what counts as good. Workers can't edit them, the lead has to ask you. CI, Claude Code's hooks and settings, and this file are always gates | `["eslint.config.mjs", "budgets.json"]` |
+| `gates` | Files that decide what counts as good. Workers can't edit them, the lead has to ask you. CI, Claude Code's hooks and settings, `app.mjs` and this file are always gates | `["eslint.config.mjs", "budgets.json"]` |
 | `history` | Files that are never edited once they are on the base branch | `["db/migrations/*.sql"]` |
 | `base` | The branch that is live. Default `main` | `"main"` |
 | `repository` | Where the project may be pushed. Anything else is refused | `"you/shop"` |
@@ -20,8 +20,8 @@ One file at the top of your repository. Every setting is optional. `owlcrew conf
 | `read` | Documents the crew reads before it plans | `{"product": "docs/product.md", "security": "docs/SECURITY.md"}` |
 | `state` | Where proofs are filed. Must be ignored by git. Default `.owlcrew` | `".owlcrew"` |
 
-## What your verify tool writes
-A JSON list, or one JSON object per line:
+## If you use a tool of your own
+[`owlcrew app`](app.md) files its tries itself. Another tool writes a JSON list, or one JSON object per line:
 
 ```json
 {"tree": "9f2c…", "ok": true, "command": "look", "target": "/cart", "time": "2026-01-31T10:00:00Z"}
