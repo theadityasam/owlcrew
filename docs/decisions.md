@@ -1,6 +1,6 @@
 # Decisions
 
-What we decided, on what evidence, and what would change our mind. Most of the evidence is [one measured job](tokens.md), so a number against any of these is worth more than another opinion. How it was before: [why it is built this way](why.md).
+What we decided, on what evidence, and what would change our mind. Most of the evidence is [one measured job](tokens.md), so a number against any of these is worth more than another opinion. How it was before: [why it is built this way](why.md). What comes next: [plans](../plans/README.md).
 
 | # | Decision, 26 December 2026 | State |
 | --- | --- | --- |

@@ -20,6 +20,8 @@ claude plugin validate .
 claude --plugin-dir .           # try your copy in any project
 ```
 
+Want to build something? [plans/](plans/README.md) has one page for each thing we'd like next.
+
 ## Where things are
 | Folder | What it holds |
 | --- | --- |
@@ -31,6 +33,7 @@ claude --plugin-dir .           # try your copy in any project
 | `evals/` | Accuracy: example projects with known bugs, and [every result so far](evals/RESULTS.md) |
 | `docs/why.md` | Why it is built this way, and what was left out |
 | `docs/decisions.md` | What was decided since, and what would prove it wrong |
+| `plans/` | What we'd like to build next |
 | `docs/tokens.md` | What a real job cost, role by role |
 
 ## What we ask of a change

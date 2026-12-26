@@ -122,6 +122,6 @@ For the undo this was the second round. In the first, the undo was never done wi
 [docs/why.md](docs/why.md): what we learned from Lauren Tan, Garry Tan, Andrej Karpathy, Boris Cherny and Anthropic, and what we left out because the evidence was against it. [docs/decisions.md](docs/decisions.md): what we decided since, what isn't built yet, and what would change our mind.
 
 ## Contributing
-Numbers, missed bugs, false alarms and new evals help most. [CONTRIBUTING.md](CONTRIBUTING.md) lists open questions to pick from, [evals/README.md](evals/README.md) says how to run and add evals, and [every result so far](evals/RESULTS.md) is in the repository. `npm test` runs in seconds and needs nothing installed.
+Numbers, missed bugs, false alarms and new evals help most. [plans/](plans/README.md) says what we'd like to build next, [CONTRIBUTING.md](CONTRIBUTING.md) lists open questions to pick from, [evals/README.md](evals/README.md) says how to run and add evals, and [every result so far](evals/RESULTS.md) is in the repository. `npm test` runs in seconds and needs nothing installed.
 
 MIT licence.
