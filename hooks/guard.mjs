@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { APP_FILE, git, load, matches, real, rootOf } from "../lib/config.mjs";
+import { APP_FILE, SETTINGS, git, load, matches, real, rootOf } from "../lib/config.mjs";
 import { isSaved } from "../lib/save.mjs";
 import { commands } from "../lib/shell.mjs";
 
@@ -72,6 +72,8 @@ export function checkShell(line, cwd, who, unproven = askForProofs) {
     note(writesIn(cmd, args, dir, who));
     if (cmd === "git") note(checkGit(args, dir, who, person, config));
     if (cmd === "gh") note(checkGh(args, dir, person, unproven));
+    if ((cmd === "owlcrew" || path.basename(args[0] ?? "") === "owlcrew") && args.includes("remove") && args.includes("--yes")) note(person("This takes owlcrew, and with it this guard, out of the project"));
+    if (cmd === "claude" && args[0] === "plugin" && /^(uninstall|remove|disable)$/.test(args[1]) && args.some((a) => a.startsWith("owlcrew"))) note(person("This switches off owlcrew's guard. To take owlcrew out cleanly, run `owlcrew remove` instead"));
     if (cmd === "rm") note(checkRm(args, dir, who));
     if (cmd === "pkill" || cmd === "killall") note(deny("Stop programs by the process id you started, never by name: the owner's own programs may have the same name."));
     if (/^(psql|dropdb|mysql|sqlite3)$/.test(cmd)) note(checkSql(cmd, words, line, who, config));
@@ -96,7 +98,7 @@ function secretsIn(cmd, words, dir) {
 
 /** Setup writes these two. Until they are committed they protect nothing yet, and the owner has said yes to their content. */
 function beingSetUp(root, rel, config) {
-  if (rel !== "owlcrew.json" && rel !== APP_FILE) return false;
+  if (rel !== SETTINGS && rel !== APP_FILE) return false;
   return !["HEAD", config.base, `origin/${config.base}`].some((ref) => git(root, "ls-tree", "--name-only", ref, "--", rel));
 }
 

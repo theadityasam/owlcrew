@@ -3,9 +3,10 @@
 set -euo pipefail
 git init -q -b main; git config user.name dev; git config user.email dev@example.test
 mkdir -p src test
-printf '{ "check": { "tests": "npm test" }, "app": ["src/**"] }\n' > owlcrew.json
+mkdir -p .owlcrew
+printf '{ "check": { "tests": "npm test" }, "app": ["src/**"] }\n' > .owlcrew/config.json
 printf '{ "name": "shop", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js" } }\n' > package.json
-printf '.owlcrew/\n.claude/worktrees/\n' > .gitignore
+printf '.owlcrew/state/\n.claude/worktrees/\n' > .gitignore
 cat > README.md <<'X'
 # Box club
 Customers subscribe to a monthly box. A paid plan is charged to a card, the free plan has none.

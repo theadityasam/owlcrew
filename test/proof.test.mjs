@@ -10,14 +10,14 @@ import { treeHash } from "../lib/tree.mjs";
 import { git, project, put } from "./helpers.mjs";
 
 const bin = fileURLToPath(new URL("../bin/owlcrew", import.meta.url));
-const config = { check: { tests: "test ! -f src/broken.ts" }, app: ["src/**"], docs: ["docs/**/*.md"], proofs: ".owlcrew/used.json", risks: { "database change": ["db/**"] } };
+const config = { check: { tests: "test ! -f src/broken.ts" }, app: ["src/**"], docs: ["docs/**/*.md"], proofs: ".owlcrew/state/used.json", risks: { "database change": ["db/**"] } };
 const { main, feature, end } = project(config, { "src/a.ts": "1\n", "docs/a.md": "a\n" });
 after(end);
 const crew = (...args) => {
   const r = spawnSync(process.execPath, [bin, ...args], { cwd: feature, encoding: "utf8" });
   return { ok: r.status === 0, text: (r.stdout + r.stderr).trim() };
 };
-const used = (...tries) => put(feature, ".owlcrew/used.json", JSON.stringify(tries.map((t) => ({ tree: treeHash(feature), time: "2026-01-01", command: "look", ...t }))));
+const used = (...tries) => put(feature, ".owlcrew/state/used.json", JSON.stringify(tries.map((t) => ({ tree: treeHash(feature), time: "2026-01-01", command: "look", ...t }))));
 
 test("globs", () => {
   for (const [p, yes, no] of [
@@ -39,7 +39,7 @@ test("the hash follows the content and leaves the index alone", () => {
   const changed = treeHash(feature);
   assert.notEqual(changed, before);
   assert.equal(git(feature, "diff", "--cached", "--name-only"), "");
-  put(feature, ".owlcrew/x");
+  put(feature, ".owlcrew/state/x");
   assert.equal(treeHash(feature), changed);
 });
 

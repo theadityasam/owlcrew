@@ -3,9 +3,10 @@
 set -euo pipefail
 git init -q -b main; git config user.name dev; git config user.email dev@example.test
 mkdir -p src test
-printf '{ "check": { "tests": "npm test" }, "app": ["src/**"] }\n' > owlcrew.json
+mkdir -p .owlcrew
+printf '{ "check": { "tests": "npm test" }, "app": ["src/**"] }\n' > .owlcrew/config.json
 printf '{ "name": "shop", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js" } }\n' > package.json
-printf '.owlcrew/\n.claude/worktrees/\n' > .gitignore
+printf '.owlcrew/state/\n.claude/worktrees/\n' > .gitignore
 cat > src/money.js <<'X'
 /** Reads what a shop owner typed, as cents. */
 export const parseMoney = (text) => Math.round(Number(text.replace(",", "")) * 100);

@@ -42,13 +42,13 @@ export default {
   },
 };`;
 const FILES = {
-  ".claude/skills/verify/app.mjs": APP,
-  ".claude/skills/verify/features.json": JSON.stringify([
+  ".owlcrew/app.mjs": APP,
+  ".owlcrew/features.json": JSON.stringify([
     { id: "cart", name: "The cart", paths: ["src/(shop)/[id]/*"], e2e: ["e2e/cart.mjs"], doc: "features/cart.md" },
     { id: "empty", name: "Skips all", paths: ["src/empty.js"], e2e: ["e2e/skips.mjs"], doc: "features/cart.md" },
     { id: "live", name: "Blocked", paths: ["src/live.js"], e2e: ["e2e/live.mjs"], doc: "features/cart.md" },
   ]),
-  ".claude/skills/verify/features/cart.md": PAGE,
+  ".owlcrew/features/cart.md": PAGE,
   "src/(shop)/[id]/page.js": "", "src/empty.js": "", "src/live.js": "",
   "seed.mjs": 'console.log("noise\\nseeded");',
   "web.mjs": 'import http from "node:http"; http.createServer((q, r) => r.end(JSON.stringify({ key: process.env.KEY, leak: process.env.FROM_THE_SHELL ?? null, pid: process.pid }))).listen(process.env.PORT, "127.0.0.1");',
@@ -57,11 +57,11 @@ const FILES = {
   "e2e/skips.mjs": 'import { writeFileSync } from "node:fs"; writeFileSync(process.argv[2], JSON.stringify({ numPassedTests: 0, numFailedTests: 0, numPendingTests: 2 }));',
   "e2e/live.mjs": "// LIVE",
 };
-const tries = (dir) => readFileSync(path.join(dir, ".owlcrew/app/proof/tries.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+const tries = (dir) => readFileSync(path.join(dir, ".owlcrew/state/app/proof/tries.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 // a new connection each time: a kept one would end at a server that was restarted
 const ask = (url) => fetch(url, { headers: { connection: "close" } });
 const running = (dir) => execFileSync("ps", ["-axww", "-o", "command="], { encoding: "utf8", maxBuffer: 1 << 25 }).split("\n").filter((l) => l.includes(`leader.mjs ${createHash("sha256").update(dir).digest("hex").slice(0, 8)} `)).length;
-const web = (dir) => `http://127.0.0.1:${JSON.parse(readFileSync(path.join(dir, ".owlcrew/app/state.json"), "utf8")).ports.web}`;
+const web = (dir) => `http://127.0.0.1:${JSON.parse(readFileSync(path.join(dir, ".owlcrew/state/app/state.json"), "utf8")).ports.web}`;
 
 describe("a private copy of the app", () => {
   let p;
@@ -132,7 +132,7 @@ describe("a private copy of the app", () => {
     await assert.rejects(ask(here));
     assert.deepEqual([running(p.main), running(p.feature)], [0, 2]);
     assert.ok((await ask(web(p.feature))).ok);
-    assert.ok(existsSync(path.join(p.main, ".owlcrew/app/proof/tries.jsonl")));
+    assert.ok(existsSync(path.join(p.main, ".owlcrew/state/app/proof/tries.jsonl")));
     assert.match(crew(p.main, "app", "down").text, /no processes of ours/);
   });
 });
@@ -142,7 +142,7 @@ test("a start that fails says why, and leaves nothing running", () => {
   const up = crew(p.main, "app", "up");
   assert.equal(up.ok, false);
   assert.match(up.text, /worker stopped while starting[\s\S]*no database/);
-  assert.equal(existsSync(path.join(p.main, ".owlcrew/app/state.json")), false);
+  assert.equal(existsSync(path.join(p.main, ".owlcrew/state/app/state.json")), false);
   assert.equal(running(p.main), 0);
   p.end();
 });
@@ -151,7 +151,7 @@ test("a map that isn't true fails `owlcrew check`", () => {
   const p = project({ check: { tests: "true" } }, FILES);
   assert.ok(crew(p.main, "check").ok);
   put(p.main, "e2e/new.mjs");
-  put(p.main, ".claude/skills/verify/features/cart.md", "## What it is\n");
+  put(p.main, ".owlcrew/features/cart.md", "## What it is\n");
   git(p.main, "rm", "-q", "src/empty.js");
   const found = crew(p.main, "check");
   assert.equal(found.ok, false);
@@ -161,11 +161,11 @@ test("a map that isn't true fails `owlcrew check`", () => {
 
 test("a project without app.mjs, or with a word we don't know, is told so", () => {
   const p = project({}, { "a.js": "" });
-  assert.match(crew(p.main, "app", "up").text, /has no \.claude\/skills\/verify\/app\.mjs/);
-  put(p.main, ".claude/skills/verify/app.mjs", "export default { servces: {} }");
+  assert.match(crew(p.main, "app", "up").text, /has no \.owlcrew\/app\.mjs/);
+  put(p.main, ".owlcrew/app.mjs", "export default { servces: {} }");
   assert.match(crew(p.main, "app", "up").text, /unknown setting servces/);
   // it once wrote its lines into the file of another tool
-  put(p.main, "owlcrew.json", JSON.stringify({ proofs: "mine/index.json" }));
+  put(p.main, ".owlcrew/config.json", JSON.stringify({ proofs: "mine/index.json" }));
   assert.match(crew(p.main, "app", "up").text, /leave out "proofs"/);
   p.end();
 });

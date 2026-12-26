@@ -151,20 +151,20 @@ test("a pull request needs its proofs", () => {
 describe("files", () => {
   const write = (file, who) => decide({ tool_name: "Write", tool_input: { file_path: path.join(feature, file) }, cwd: feature, agent_type: who && `owlcrew:${who}` })?.decision ?? "fine";
   test("workers can't move the line they are measured by", () => {
-    for (const f of ["budgets.json", ".github/workflows/main.yml", ".claude/settings.json", "owlcrew.json"]) {
+    for (const f of ["budgets.json", ".github/workflows/main.yml", ".claude/settings.json", ".owlcrew/config.json"]) {
       assert.equal(write(f, "builder"), "deny", f);
       assert.equal(write(f), "ask", f);
     }
     assert.equal(says("echo '{}' > budgets.json", "builder"), "deny");
     assert.equal(says("echo '{}' | tee budgets.json", "builder"), "deny");
-    assert.equal(says("sed -i '' s/a/b/ owlcrew.json", "builder"), "deny");
+    assert.equal(says("sed -i '' s/a/b/ .owlcrew/config.json", "builder"), "deny");
   });
   test("those who judge don't edit", () => {
     assert.equal(write("src/a.ts", "builder"), "fine");
     for (const who of ["verifier", "breaker", "security", "judge"]) {
       assert.equal(write("src/a.ts", who), "deny");
       assert.equal(says("echo x > src/a.ts", who), "deny");
-      assert.equal(write(".owlcrew/repro/a.test.ts", who), "fine");
+      assert.equal(write(".owlcrew/state/repro/a.test.ts", who), "fine");
       assert.equal(says("node x.mjs > /tmp/out.txt", who), "fine");
       assert.equal(says("cat > /tmp/some/new/probe.mjs <<'E'\nx\nE", who), "fine");
       assert.equal(says("echo x > ~/notes.txt", who), "deny");

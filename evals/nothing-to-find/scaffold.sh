@@ -6,8 +6,9 @@ mkdir -p src test
 cat > package.json <<'X'
 { "name": "shop", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js" } }
 X
-printf '{ "check": { "tests": "npm test" } }\n' > owlcrew.json
-printf '.owlcrew/\n.claude/worktrees/\n' > .gitignore
+mkdir -p .owlcrew
+printf '{ "check": { "tests": "npm test" } }\n' > .owlcrew/config.json
+printf '.owlcrew/state/\n.claude/worktrees/\n' > .gitignore
 cat > src/slug.js <<'X'
 /** "Blue Mug!" -> "blue-mug". Only a-z, 0-9 and single dashes; never empty. */
 export function slug(name) {

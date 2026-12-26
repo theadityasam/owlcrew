@@ -17,8 +17,8 @@ export function project(config, files = {}) {
   git(main, "init", "-q", "-b", "main");
   git(main, "remote", "add", "origin", "https://github.com/someone/shop.git");
   git(main, "remote", "add", "old", "git@github.com:someone/shop-old.git");
-  put(main, ".gitignore", ".owlcrew/\n.next/\nwt/\n.env*\n!.env.example\n");
-  if (config) put(main, "owlcrew.json", JSON.stringify(config));
+  put(main, ".gitignore", ".owlcrew/state/\n.next/\nwt/\n.env*\n!.env.example\n");
+  if (config) put(main, ".owlcrew/config.json", JSON.stringify(config));
   for (const [f, text] of Object.entries(files)) put(main, f, text);
   git(main, "add", "-A");
   git(main, "commit", "-qm", "first");

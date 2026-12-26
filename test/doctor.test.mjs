@@ -37,9 +37,9 @@ test("doctor says what setup has to do, and stops saying it when it is done", ()
   const p = project(null, { "a.js": "" });
   assert.match(see(p.main).todo.join(), /Not set up/);
   assert.equal(crew(p.main, "doctor").code, 1);
-  put(p.main, "owlcrew.json", "{}");
+  put(p.main, ".owlcrew/config.json", "{}");
   assert.match(see(p.main).todo.join("\n"), /names no checks/);
-  put(p.main, "owlcrew.json", JSON.stringify({ check: { tests: "true" } }));
+  put(p.main, ".owlcrew/config.json", JSON.stringify({ check: { tests: "true" } }));
   assert.deepEqual(see(p.main).todo, []);
   assert.match(see(p.main).notes.join(), /agents can't use the app/);
   assert.equal(crew(p.main, "doctor").code, 0);
@@ -66,7 +66,7 @@ test("in a project without setup, filing a proof or making a copy leaves nothing
 
 test("a setup that waits on another branch is found, not made twice", () => {
   const p = project(null, { "a.js": "" });
-  put(p.feature, "owlcrew.json", JSON.stringify({ check: { tests: "true" } }));
+  put(p.feature, ".owlcrew/config.json", JSON.stringify({ check: { tests: "true" } }));
   git(p.feature, "add", "-A");
   git(p.feature, "commit", "-qm", "setup");
   put(p.feature, "a.js", "later work");
@@ -79,7 +79,7 @@ test("a setup that waits on another branch is found, not made twice", () => {
 });
 
 test("what is missing on the computer is a note with its price, not a stop", () => {
-  const p = project({ check: { tests: "true" } }, { ".claude/skills/verify/app.mjs": "export default { services: { web: {} } }" });
+  const p = project({ check: { tests: "true" } }, { ".owlcrew/app.mjs": "export default { services: { web: {} } }" });
   const found = doctor(p.main, load(p.main), () => false);
   assert.deepEqual(found.todo, []);
   assert.match(found.notes.join("\n"), /Playwright isn't installed[\s\S]*No GitHub CLI/);
@@ -89,22 +89,22 @@ test("what is missing on the computer is a note with its price, not a stop", () 
 test("setup may write its two files until they are committed, and workers never", () => {
   const p = project(null, { "budgets.json": "{}" });
   const write = (file, who) => decide({ tool_name: "Write", tool_input: { file_path: path.join(p.feature, file) }, cwd: p.feature, agent_type: who && `owlcrew:${who}` })?.decision ?? "fine";
-  const APP = ".claude/skills/verify/app.mjs";
-  for (const f of ["owlcrew.json", APP]) {
+  const APP = ".owlcrew/app.mjs";
+  for (const f of [".owlcrew/config.json", APP]) {
     assert.equal(write(f), "fine", f);
     assert.equal(write(f, "builder"), "deny", f);
   }
   assert.equal(write(".github/workflows/ci.yml"), "ask");
   assert.equal(write(".claude/settings.json"), "ask");
-  put(p.feature, "owlcrew.json", "{}");
+  put(p.feature, ".owlcrew/config.json", "{}");
   put(p.feature, APP, "export default { services: { web: {} } }");
-  assert.equal(write("owlcrew.json"), "fine"); // still being written
+  assert.equal(write(".owlcrew/config.json"), "fine"); // still being written
   git(p.feature, "add", "-A");
   git(p.feature, "commit", "-qm", "setup");
-  for (const f of ["owlcrew.json", APP]) assert.equal(write(f), "ask", f);
+  for (const f of [".owlcrew/config.json", APP]) assert.equal(write(f), "ask", f);
   // taking the file away first doesn't open the door again
-  rmSync(path.join(p.feature, "owlcrew.json"));
-  assert.equal(write("owlcrew.json"), "ask");
+  rmSync(path.join(p.feature, ".owlcrew/config.json"));
+  assert.equal(write(".owlcrew/config.json"), "ask");
   p.end();
 });
 

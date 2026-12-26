@@ -6,10 +6,11 @@ mkdir -p src test
 cat > package.json <<'X'
 { "name": "shop", "private": true, "type": "module", "scripts": { "test": "node --test test/*.test.js" } }
 X
-cat > owlcrew.json <<'X'
+mkdir -p .owlcrew
+cat > .owlcrew/config.json <<'X'
 { "check": { "tests": "npm test" }, "app": ["src/**"] }
 X
-printf '.owlcrew/\n.claude/worktrees/\n' > .gitignore
+printf '.owlcrew/state/\n.claude/worktrees/\n' > .gitignore
 cat > src/orders.js <<'X'
 /** Money is whole cents everywhere. */
 export const orders = new Map();
