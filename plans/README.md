@@ -5,6 +5,7 @@ What owlcrew should become next, one page each. A plan can change until someone 
 | Plan | In one sentence | Needs | State |
 | --- | --- | --- | --- |
 | [Automatic setup](automatic-setup.md) | You say what you want, and the agent does the rest | | **Built** |
+| [Several repositories](several-repositories.md) | One change through an API, a website and a worker | Automatic setup | **Built** |
 | [New projects](new-projects.md) | From an empty folder to an app the crew can work on | Automatic setup | Proposed |
 | [Codex](codex.md) | The same crew in OpenAI's coding agent | Automatic setup | Proposed |
 | [Cheaper runs](cheaper-runs.md) | Less reading, less waiting, narrower roles | A large example, to measure with | Proposed |

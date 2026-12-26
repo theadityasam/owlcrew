@@ -51,9 +51,10 @@ export default {
 
 | Setting | What it is |
 | --- | --- |
-| `services` | In the order they start. `run` gives the program and its arguments, in any language. `ports` is the range to pick a free one from, for a service that listens. `ready` is a path that must answer, or a function. Pages are opened on `web`, or else on the first service with a port |
+| `services` | In the order they start. `run` gives the program and its arguments, in any language. `ports` is the range to pick a free one from, for a service that listens. `ready` is a path that must answer, or a function. Pages are opened on `web`, or else on the first service with a port. `reloads: true` says that it picks up edits by itself, as a dev server does. All others are started again when the code has changed, so that a try never proves old code |
 | `env` | **Every** setting of the copy. From your shell it gets only basics such as `PATH`, so a real key can't slip in |
 | `prepare`, `remove` | Make the data before a start, and remove it. `remove` also runs before each `up`, so it must accept that there is nothing |
+| `share` | What copies of [other repositories](repos.md) get to know besides the addresses: `(c) => ({ key: c.secret })` |
 | `check` | More for `doctor`: `[{ ok, text }]` |
 | `reserved` | Ports that belong to you |
 | `people` | Who can sign in. The first one is used unless `--as` says otherwise |
@@ -63,7 +64,7 @@ export default {
 | `info` | More lines for `up` to print |
 | `test` | How to run one end-to-end file so that it writes a JSON report (Vitest, Jest or Playwright). `files` is the pattern of all of them. `blocked(file, source)` gives a reason if a file must not run against a copy |
 
-Functions get `c`: `id` (different for each folder), `root`, `home` (a folder for the copy's files), `tmp`, `ports`, `url`, `secret` (new with every start), `run(...)`, `restart(service)`, and for `NODE_OPTIONS` `hideEnvFiles` and `preload(file)`.
+Functions get `c`: `id` (different for each folder), `root`, `home` (a folder for the copy's files), `tmp`, `ports`, `url`, `secret` (new with every start), `others` (the copies of other repositories, see [repos.md](repos.md)), `run(...)`, `restart(service)`, and for `NODE_OPTIONS` `hideEnvFiles` and `preload(file)`.
 
 This file runs as you, like any script in your project. It decides what counts as proof, so workers can't edit it.
 
@@ -74,7 +75,7 @@ This file runs as you, like any script in your project. It decides what counts a
 [{ "id": "cart", "name": "The cart", "paths": ["src/cart/**"], "e2e": ["e2e/cart.test.ts"], "doc": "features/cart.md" }]
 ```
 
-Each has a page with five parts: *What it is*, *How to get to it*, *How to drive it*, *What proves it works*, *Gotchas*. A path without files, a missing page or a test that no feature claims fails `owlcrew check`.
+Each has a page with five parts: *What it is*, *How to get to it*, *How to drive it*, *What proves it works*, *Gotchas*. `uses` names [other repositories](repos.md) it needs. A path without files, a missing page or a test that no feature claims fails `owlcrew check`.
 
 ## What it can't do
 - It runs on macOS and Linux. It isn't a sandbox: your programs can still reach the internet, so give them stand-ins for outside services.

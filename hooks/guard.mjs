@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { APP_FILE, SETTINGS, git, load, matches, real, rootOf } from "../lib/config.mjs";
+import { APP_FILE, REPOS, SETTINGS, git, load, matches, real, rootOf } from "../lib/config.mjs";
 import { isSaved } from "../lib/save.mjs";
 import { commands } from "../lib/shell.mjs";
 
@@ -96,9 +96,9 @@ function secretsIn(cmd, words, dir) {
   return hit ? deny(`${hit} holds secrets, and they must not reach a prompt or a log. The names are in the example file. For a running app, let the verify tool make its own settings.`) : null;
 }
 
-/** Setup writes these two. Until they are committed they protect nothing yet, and the owner has said yes to their content. */
+/** Setup writes these. Until they are committed they protect nothing yet, and the owner has said yes to their content. */
 function beingSetUp(root, rel, config) {
-  if (rel !== SETTINGS && rel !== APP_FILE) return false;
+  if (![SETTINGS, APP_FILE, REPOS].includes(rel)) return false;
   return !["HEAD", config.base, `origin/${config.base}`].some((ref) => git(root, "ls-tree", "--name-only", ref, "--", rel));
 }
 
@@ -112,7 +112,7 @@ function checkFile(file, who) {
   const outside = rel.startsWith("..") || !git(root, "rev-parse", "--git-dir");
   if (READERS.has(who) && (outside ? !inTemp(real(at) + "/x") : !scratch(config, rel)))
     return deny(`Your role (${who}) judges the work and doesn't change it. Write in the temp folder, in ${config.state}/ or in your own copy (owlcrew copy scratch <name>).`);
-  if (outside) return null;
+  if (outside) return who && file.endsWith(`/${REPOS}`) ? deny(`${REPOS} decides what is tried together, so a worker can't change it. Report what is wrong with it.`) : null;
   if (matches(rel, config.gates) && (who || !beingSetUp(root, rel, config)))
     return who ? deny(`${rel} decides what counts as good, so a worker can't change it. Report what is wrong with it.`) : ask(`${rel} is one of the project's gates.`);
   if (matches(rel, config.history)) {

@@ -39,6 +39,8 @@ People can pause a check for a day
 
 Needs Node 22, git, and the [GitHub CLI](https://cli.github.com) for pull requests. The parallel pipeline uses Claude Code's dynamic workflows. On a Pro plan, switch them on under `/config`. What is missing doesn't stop the work: the agent says what it costs you.
 
+**Several repositories, one product?** Open the folder they lie in and say what you want. One lead agrees with you on the whole, each repository gets its own crew, and the change is also tried half released, because they never go live in the same second. [How it works](docs/repos.md).
+
 **Without you at the keyboard:** `claude -p` stops background work 10 minutes after Claude's last turn, in the middle of a build. Set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` first, and a limit with `--max-budget-usd`. Whatever needs your yes is refused in such a run and reported to you at the end.
 
 **Updates.** Every push to this repository is a new version. Once a day a hook asks GitHub for the newest commit, and Claude offers you the update when the work is done, never in the middle. Nothing about you is sent, and `OWLCREW_NO_NEWS=1` turns it off. By hand, then restart Claude Code:
@@ -51,12 +53,13 @@ claude plugin update owlcrew@owlcrew
 **Removing it.** Say "remove owlcrew" *before* you uninstall the plugin: Claude Code doesn't tell a plugin that it is going. The agent shows what goes and what stays, asks once, stops running copies, cleans the project and uninstalls itself. Your branches, specs, tests and saved work stay.
 
 ## Commands
-Agents start the first six by themselves when you ask for such a thing. The last three wait until you type them, because they go live or can run for hours.
+Agents start the first seven by themselves when you ask for such a thing. The last three wait until you type them, because they go live or can run for hours.
 
 | Command | You get |
 | --- | --- |
 | `/owlcrew:feature <idea>` | The whole way, from a sentence to a pull request |
 | `/owlcrew:fix <problem>` | The bug seen, its cause found, repaired, and a test that keeps it away |
+| `/owlcrew:together <idea>` | One change through several repositories, with a pull request for each and the order to merge them |
 | `/owlcrew:challenge` | An attack on a change or a plan. Only what was proven is reported |
 | `/owlcrew:correct` | A mistake agents keep making becomes impossible, or fails a check |
 | `/owlcrew:setup` | Prepares a repository. `feature` and `fix` do it when it is needed |

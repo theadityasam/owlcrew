@@ -14,6 +14,8 @@ The owner decides two things: **what gets built** and **what goes live**. Everyt
 ## 0. Pick up or start
 If a branch or `docs/work/<name>/` already holds work of this name, read its `spec.md` and `log.md` and go on from there. The idea is empty? Take it from what the owner just wrote.
 
+**Several repositories?** If `owlcrew repos` lists more than one and the idea needs a change in more than one, use the `owlcrew:together` skill instead.
+
 ## 1. How big is it?
 | Size | Looks like | Way |
 | --- | --- | --- |

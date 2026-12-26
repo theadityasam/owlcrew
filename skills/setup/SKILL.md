@@ -35,6 +35,7 @@ In the folder of the work it is for (`owlcrew copy new <name>`), or on a branch 
 
 **The private copy.** This matters more than everything else here: a crew that can't use the app can only guess.
 - `app.mjs`: the services and how to know that they are ready, every setting, the data, how a person signs in, how to run one end-to-end test. No real key and no real outside service: made-up values and stand-ins. The database name must contain the copy's id and match `testDatabases`.
+- Does it call another repository of the same product? Take the address from `c.others`, with a stand-in for when it is alone (`${CLAUDE_PLUGIN_ROOT}/docs/repos.md`).
 - `features.json` and `features/<id>.md` for each feature people use. A few true ones are better than many guessed ones.
 
 **`README.md`**, for agents and people, under 40 lines: what is special about using this app, what counts as proof here, and at the end this paragraph: "This folder belongs to [owlcrew](https://github.com/theadityasam/owlcrew), a crew of AI agents. `state/` holds proofs and private copies, git ignores it. To take owlcrew out of the project, ask your agent to remove it, *before* you uninstall the plugin. If it is uninstalled already: delete this folder, `.claude/skills/verify/`, and the owlcrew lines in `.claude/settings.json`."

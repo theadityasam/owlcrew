@@ -96,6 +96,19 @@ describe("a private copy of the app", () => {
     assert.match(crew(p.main, "app", "restart", "nobody").text, /No such service/);
   });
 
+  test("a program that doesn't reload is started again before a try, one that does is left alone", async () => {
+    const pid = async () => (await (await ask(web(p.main))).json()).pid;
+    const first = await pid();
+    put(p.main, "src/empty.js", "// edited\n");
+    assert.match(crew(p.main, "app", "run", "cart").text, /the code has changed: started web, worker again/);
+    const second = await pid();
+    assert.notEqual(second, first);
+    assert.doesNotMatch(crew(p.main, "app", "run", "cart").text, /has changed/);
+    put(p.main, ".owlcrew/app.mjs", APP.replace("services: {\n    web: {", "services: {\n    web: { reloads: true,"));
+    assert.match(crew(p.main, "app", "run", "cart").text, /started worker again/);
+    assert.equal(await pid(), second);
+  });
+
   test("a service that died is noticed", async () => {
     process.kill((await (await ask(web(p.main))).json()).pid, "SIGKILL");
     await new Promise((r) => setTimeout(r, 500));

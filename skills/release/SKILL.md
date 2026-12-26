@@ -11,6 +11,8 @@ What: $ARGUMENTS (nothing named: the current branch)
 ## Before
 `owlcrew status` must be clean. Bring the branch up to date with the base branch first. If that changed code, run `owlcrew check` again and use the part of the app it touched.
 
+Is it one of several repositories (`owlcrew repos`)? Then `owlcrew repos status <name>` says which one goes live first. Merge none before those it needs are live and were looked at.
+
 ## Pull request
 Push the branch and open the pull request, ready for review. The text, at most 40 lines:
 - **Why** and **what people notice**, in words a customer would understand
